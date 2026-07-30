@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishma Karmakar — Motion Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1c0509;
+    --bg-panel: #290810;
+    --bg-panel-2: #340a14;
+    --burgundy: #6b0f1a;
+    --burgundy-mid: #8a1a26;
+    --rose: #b23a45;
+    --cream: #f2e6da;
+    --cream-dim: #cbb9ac;
+    --muted: #8a6c6c;
+    --gold: #c9a24b;
+    --line: rgba(242,230,218,0.12);
+    --ff-display: 'Fraunces', serif;
+    --ff-mono: 'Space Mono', monospace;
+    --ff-body: 'Inter', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--cream);
+    font-family: var(--ff-body);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  ::selection{ background: var(--gold); color: var(--bg); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .noise{
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Nav / Timecode Scrubber ---------- */
+  header{
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px clamp(20px, 4vw, 56px);
+    background: linear-gradient(180deg, rgba(20,4,7,0.92) 0%, rgba(20,4,7,0.7) 70%, transparent 100%);
+    backdrop-filter: blur(6px);
+  }
+
+  .logo{
+    font-family: var(--ff-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    font-weight:500;
+  }
+  .logo em{ font-style: italic; color: var(--gold); }
+
+  nav.links{ display:flex; gap: clamp(16px,3vw,36px); font-family: var(--ff-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; }
+  nav.links a{ opacity:0.7; transition: opacity .25s ease, color .25s ease; position:relative; }
+  nav.links a:hover, nav.links a:focus-visible{ opacity:1; color: var(--gold); }
+  nav.links a:focus-visible{ outline: 1px solid var(--gold); outline-offset:4px; }
+
+  .scrub-track{
+    position: fixed; top:0; left:0; height:3px; width:100%; z-index:101;
+    background: var(--line);
+  }
+  .scrub-fill{
+    height:100%; width:0%;
+    background: linear-gradient(90deg, var(--burgundy-mid), var(--gold));
+    transition: width .08s linear;
+  }
+  .scrub-head{
+    position:fixed; top:0; left:0; z-index:102;
+    transform: translate(-50%, -2px);
+    font-family: var(--ff-mono); font-size:0.62rem; color: var(--gold);
+    background: var(--bg); border:1px solid var(--gold); border-radius:2px;
+    padding: 1px 5px; letter-spacing:0.05em;
+    pointer-events:none;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    position:relative;
+    padding: 120px clamp(20px, 4vw, 56px) 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 15%, rgba(107,15,26,0.55), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 90%, rgba(201,162,75,0.08), transparent 60%),
+      var(--bg);
+  }
+
+  .hero-eyebrow{
+    font-family: var(--ff-mono); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color: var(--gold); margin-bottom: 28px; display:flex; align-items:center; gap:12px;
+  }
+  .hero-eyebrow .dot{
+    width:7px; height:7px; border-radius:50%; background: var(--gold);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.35; transform:scale(0.7);} }
+
+  .hero h1{
+    font-family: var(--ff-display);
+    font-weight:500;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    max-width: 20ch;
+  }
+  .hero h1 .italic{ font-style:italic; font-weight:400; color: var(--cream-dim); }
+
+  .hero-role{
+    margin-top: 32px;
+    font-family: var(--ff-body); font-weight:300; font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--cream-dim); max-width: 46ch; line-height:1.6;
+  }
+  .hero-role strong{ color:var(--cream); font-weight:500; }
+
+  .hero-bottom{
+    margin-top: 72px; display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:24px;
+    border-top: 1px solid var(--line); padding-top: 22px;
+  }
+
+  .keyframe-strip{ display:flex; gap:6px; align-items:center; }
+  .keyframe-strip .kf{
+    width:9px; height:9px; background: var(--burgundy-mid); transform: rotate(45deg);
+    opacity:0.4;
+  }
+  .keyframe-strip .kf.active{ background: var(--gold); opacity:1; }
+
+  .scroll-cue{ font-family: var(--ff-mono); font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); display:flex; align-items:center; gap:10px; }
+  .scroll-cue .bar{ width:1px; height:26px; background: var(--muted); position:relative; overflow:hidden; }
+  .scroll-cue .bar::after{ content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background: var(--gold); animation: drip 1.8s ease-in-out infinite; }
+  @keyframes drip{ 0%{ top:-100%; } 100%{ top:100%; } }
+
+  /* ---------- Section shared ---------- */
+  section{ padding: 140px clamp(20px, 4vw, 56px); position:relative; }
+  .section-head{
+    display:flex; align-items:baseline; gap:20px; margin-bottom: 64px; flex-wrap:wrap;
+  }
+  .tc-label{
+    font-family: var(--ff-mono); font-size:0.72rem; color: var(--gold); letter-spacing:0.1em;
+    border: 1px solid rgba(201,162,75,0.35); padding: 4px 10px; border-radius:2px;
+  }
+  .section-head h2{
+    font-family: var(--ff-display); font-weight: 500; font-size: clamp(2rem, 4vw, 3.2rem);
+  }
+  .section-head h2 em{ font-style:italic; color: var(--rose); }
+
+  .reveal{ opacity:0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- About ---------- */
+  .about{ background: var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .about-grid{ display:grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items:start; }
+  @media (max-width: 800px){ .about-grid{ grid-template-columns:1fr; } }
+
+  .about p{ font-size: clamp(1.05rem, 1.6vw, 1.35rem); line-height:1.75; color: var(--cream-dim); font-weight:300; }
+  .about p + p{ margin-top:22px; }
+  .about strong{ color: var(--cream); font-weight:500; }
+
+  .stat-list{ display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line); }
+  .stat-row{ display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--line); }
+  .stat-row .num{ font-family: var(--ff-display); font-style:italic; font-size:2.1rem; color: var(--gold); }
+  .stat-row .lab{ font-family: var(--ff-mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--muted); text-align:right; max-width:16ch; }
+
+  /* ---------- Work / Reel Grid ---------- */
+  .work-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--line); }
+  @media (max-width: 760px){ .work-grid{ grid-template-columns:1fr; } }
+
+  .project{
+    background: var(--bg);
+    padding: 44px clamp(20px,3vw,44px);
+    position:relative;
+    overflow:hidden;
+    min-height: 320px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition: background .4s ease;
+    cursor:pointer;
+  }
+  .project::before{
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, var(--burgundy) 0%, transparent 55%);
+    opacity:0; transition: opacity .5s ease;
+  }
+  .project:hover::before, .project:focus-within::before{ opacity:0.5; }
+
+  .project-top{ display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2; }
+  .project-index{ font-family: var(--ff-mono); font-size:0.75rem; color: var(--gold); }
+  .project-tag{ font-family: var(--ff-mono); font-size:0.65rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--muted); border:1px solid var(--line); padding:3px 8px; border-radius:2px; }
+
+  .project h3{ font-family: var(--ff-display); font-weight:500; font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin-top:26px; position:relative; z-index:2; }
+  .project p{ margin-top:12px; color: var(--cream-dim); font-size:0.95rem; line-height:1.6; max-width:42ch; position:relative; z-index:2; }
+
+  .scrub-mini{ margin-top:28px; height:2px; width:100%; background: rgba(242,230,218,0.15); position:relative; z-index:2; overflow:hidden; }
+  .scrub-mini::after{
+    content:''; position:absolute; top:0; left:-40%; height:100%; width:40%;
+    background: var(--gold);
+    transition: left .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .project:hover .scrub-mini::after, .project:focus-within .scrub-mini::after{ left:100%; }
+
+  /* ---------- Skills as keyframe timeline ---------- */
+  .skills{ background: var(--bg-panel-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .timeline{ position:relative; padding-left: 2px; }
+  .timeline::before{ content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px; background: var(--line); }
+  .skill-row{ display:grid; grid-template-columns: 90px 1fr auto; gap:24px; align-items:center; padding: 22px 0 22px 32px; border-bottom:1px solid var(--line); position:relative; }
+  .skill-row::before{
+    content:''; position:absolute; left:-4px; top:50%; transform: translateY(-50%) rotate(45deg);
+    width:9px; height:9px; background: var(--gold);
+  }
+  .skill-row .tc{ font-family: var(--ff-mono); font-size:0.72rem; color: var(--muted); }
+  .skill-row .name{ font-family: var(--ff-display); font-size: clamp(1.15rem, 2vw, 1.6rem); font-weight:500; }
+  .skill-row .bar-wrap{ width: 160px; height:3px; background: var(--line); position:relative; }
+  @media (max-width: 620px){ .skill-row{ grid-template-columns: 60px 1fr; } .skill-row .bar-wrap{ grid-column: 1/-1; margin-top:8px; width:100%; } }
+  .skill-row .bar-fill{ position:absolute; left:0; top:0; height:100%; width:0%; background: linear-gradient(90deg, var(--burgundy-mid), var(--gold)); transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+  .skill-row.in .bar-fill{ width: var(--pct); }
+
+  /* ---------- Contact ---------- */
+  .contact{ text-align:center; padding-bottom: 100px; }
+  .contact h2{
+    font-family: var(--ff-display); font-weight:500; font-style:italic;
+    font-size: clamp(2.4rem, 7vw, 5.5rem); line-height:1.05; max-width: 16ch; margin:0 auto 40px;
+  }
+  .contact-links{ display:flex; justify-content:center; gap: 36px; flex-wrap:wrap; margin-top: 20px; }
+  .contact-links a{
+    font-family: var(--ff-mono); font-size:0.85rem; letter-spacing:0.05em; text-transform:uppercase;
+    padding-bottom:4px; border-bottom:1px solid transparent; transition: border-color .3s ease, color .3s ease;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{ color: var(--gold); border-color: var(--gold); }
+
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:48px;
+    font-family: var(--ff-mono); font-size:0.8rem; letter-spacing:0.08em; text-transform:uppercase;
+    color: var(--bg); background: var(--gold); padding: 16px 30px; border-radius: 2px;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .cta-btn:hover, .cta-btn:focus-visible{ transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,162,75,0.25); }
+
+  footer{
+    border-top:1px solid var(--line); padding: 28px clamp(20px,4vw,56px);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family: var(--ff-mono); font-size:0.68rem; letter-spacing:0.06em; color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<div class="scrub-track"><div class="scrub-fill" id="scrubFill"></div></div>
+<div class="scrub-head" id="scrubHead">00:00:00:00</div>
+
+<header>
+  <div class="logo">Rishma <em>Karmakar</em></div>
+  <nav class="links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Craft</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow"><span class="dot"></span> Motion Designer · Chattogram, Bangladesh</div>
+  <h1>Every frame<br>is a <span class="italic">decision.</span></h1>
+  <p class="hero-role">I'm Rishma Karmakar — <strong>3 years</strong> designing motion for brands, apps and film titles. I turn static ideas into sequences people feel, one keyframe at a time.</p>
+
+  <div class="hero-bottom">
+    <div class="keyframe-strip" aria-hidden="true">
+      <span class="kf active"></span><span class="kf"></span><span class="kf"></span><span class="kf active"></span><span class="kf"></span><span class="kf"></span><span class="kf active"></span>
+    </div>
+    <div class="scroll-cue"><div class="bar"></div> Scroll to play</div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-head reveal">
+    <span class="tc-label">00:01</span>
+    <h2>The <em>edit</em> behind the reel</h2>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p>I started in graphic design and drifted toward motion the moment I realised a still frame could only say so much. Since then I've spent <strong>three years</strong> building animated identities, app micro-interactions, and title sequences — mostly in After Effects, with Cinema 4D for anything that needs to exist in real space.</p>
+      <p>My process borrows from editing more than illustration: I think in timelines, not canvases. Every project starts with pacing — where the eye rests, where it's pulled — before a single shape gets animated.</p>
+    </div>
+    <div class="stat-list reveal">
+      <div class="stat-row"><span class="num">3+</span><span class="lab">Years in Motion Design</span></div>
+      <div class="stat-row"><span class="num">40+</span><span class="lab">Projects Delivered</span></div>
+      <div class="stat-row"><span class="num">12</span><span class="lab">Brand & Studio Clients</span></div>
+      <div class="stat-row"><span class="num">AE / C4D</span><span class="lab">Core Toolkit</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head reveal">
+    <span class="tc-label">00:02</span>
+    <h2>Selected <em>work</em></h2>
+  </div>
+  <div class="work-grid reveal">
+    <div class="project" tabindex="0">
+      <div class="project-top"><span class="project-index">01 / Reel</span><span class="project-tag">Brand Identity</span></div>
+      <div>
+        <h3>Amber & Co. — Logo Reveal</h3>
+        <p>A liquid-burgundy logo unveiling built for a fragrance house's launch film. Full 2D animation, sound-designed in-house.</p>
+      </div>
+      <div class="scrub-mini"></div>
+    </div>
+    <div class="project" tabindex="0">
+      <div class="project-top"><span class="project-index">02 / Reel</span><span class="project-tag">App Motion</span></div>
+      <div>
+        <h3>Fintra — Onboarding Micro-interactions</h3>
+        <p>Motion system for a banking app's onboarding flow: 24 micro-interactions, built to a shared easing library.</p>
+      </div>
+      <div class="scrub-mini"></div>
+    </div>
+    <div class="project" tabindex="0">
+      <div class="project-top"><span class="project-index">03 / Reel</span><span class="project-tag">Title Sequence</span></div>
+      <div>
+        <h3>Hollow Season — Opening Titles</h3>
+        <p>90-second title sequence for an independent short film, using kinetic type over hand-shot textures.</p>
+      </div>
+      <div class="scrub-mini"></div>
+    </div>
+    <div class="project" tabindex="0">
+      <div class="project-top"><span class="project-index">04 / Reel</span><span class="project-tag">Social Motion</span></div>
+      <div>
+        <h3>Studio Noor — Campaign Loops</h3>
+        <p>A set of 9 seamless looping animations for a jewellery studio's product launch across social channels.</p>
+      </div>
+      <div class="scrub-mini"></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="section-head reveal">
+    <span class="tc-label">00:03</span>
+    <h2>Craft & <em>tools</em></h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="skill-row" style="--pct:95%"><span class="tc">00:00:04:12</span><span class="name">After Effects</span><div class="bar-wrap"><div class="bar-fill"></div></div></div>
+    <div class="skill-row" style="--pct:80%"><span class="tc">00:00:09:03</span><span class="name">Cinema 4D</span><div class="bar-wrap"><div class="bar-fill"></div></div></div>
+    <div class="skill-row" style="--pct:70%"><span class="tc">00:00:14:21</span><span class="name">Illustrator</span><div class="bar-wrap"><div class="bar-fill"></div></div></div>
+    <div class="skill-row" style="--pct:65%"><span class="tc">00:00:19:08</span><span class="name">Figma / UI Motion</span><div class="bar-wrap"><div class="bar-fill"></div></div></div>
+    <div class="skill-row" style="--pct:55%"><span class="tc">00:00:23:17</span><span class="name">Sound Design Basics</span><div class="bar-wrap"><div class="bar-fill"></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="reveal">
+    <span class="tc-label" style="display:inline-block;margin-bottom:24px;">00:04 — Final Frame</span>
+    <h2>Let's put your<br>idea in motion.</h2>
+    <div class="contact-links">
+      <a href="mailto:hello@rishmakarmakar.com">hello@rishmakarmakar.com</a>
+      <a href="#">Instagram</a>
+      <a href="#">Behance</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <a class="cta-btn" href="mailto:hello@rishmakarmakar.com">Start a project →</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Rishma Karmakar. All frames reserved.</span>
+  <span>Motion Designer — Chattogram, BD</span>
+</footer>
+
+<script>
+  // Scroll-driven timecode scrubber
+  const fill = document.getElementById('scrubFill');
+  const head = document.getElementById('scrubHead');
+
+  function toTimecode(progress){
+    const totalFrames = Math.floor(progress * 24 * 60 * 2); // fake 2-min piece at 24fps
+    const fps = 24;
+    const totalSeconds = Math.floor(totalFrames / fps);
+    const frames = totalFrames % fps;
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    const pad = n => String(n).padStart(2,'0');
+    return `00:${pad(mins)}:${pad(secs)}:${pad(frames)}`;
+  }
+
+  function updateScrub(){
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+    fill.style.width = (progress * 100) + '%';
+    head.style.left = (progress * 100) + '%';
+    head.textContent = toTimecode(progress);
+  }
+  window.addEventListener('scroll', updateScrub, { passive: true });
+  window.addEventListener('resize', updateScrub);
+  updateScrub();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal, .skill-row');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
